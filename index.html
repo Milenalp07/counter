@@ -3,9 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Milena Lopes Pires - 75632 - Counter Project</title>
 </head>
 <body>
+
+    <script>
+
+    // Store the counter value
+    let count = 0;
+
+    // Select HTML elements
+    const value = document.getElementById("value");
+    const buttonContainer = document.getElementById("buttonContainer");
+
+    // Listen for clicks on the container that holds the buttons
+    buttonContainer.addEventListener("click", (e) => {
+
+        // Only run if the clicked element has class "btn"
+        if (e.target.classList.contains("btn")) {
+
+            // Check which button was clicked
+            if (e.target.id === "increase") {
+                count++;
+
+            } else if (e.target.id === "decrease") {
+                count--;
+
+            } else if (e.target.id === "reset") {
+                count = 0;
+            }
+
+            // Update counter value on screen
+            value.innerText = count;
+
+        }
+
+    });
+
+</script>
     
 </body>
 </html>
