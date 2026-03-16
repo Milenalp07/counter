@@ -1,46 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milena Lopes Pires - 75632 - Counter Project</title>
+
+    <!-- Title with name and student ID -->
+    <title>Milena Pires 75632 - Counter</title>
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        /* Reset spacing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Center everything on the page */
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Main container */
+        section {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        /* Counter number */
+        #value {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #222;
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        /* Button container */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* Buttons */
+        .btn {
+            border: none;
+            padding: 12px 18px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #222;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn i {
+            margin-right: 6px;
+        }
+
+    </style>
 </head>
+
 <body>
 
-    <script>
+    <section>
 
-    // Store the counter value
+        <h1>Counter</h1>
+
+        <!-- Counter display -->
+        <span id="value">0</span>
+
+        <!-- Buttons container -->
+        <div class="button-container" id="buttonContainer">
+
+            <button class="btn" id="decrease">
+                <i class="fa-solid fa-minus"></i>
+                Decrease
+            </button>
+
+            <button class="btn" id="reset">
+                <i class="fa-solid fa-rotate-left"></i>
+                Reset
+            </button>
+
+            <button class="btn" id="increase">
+                <i class="fa-solid fa-plus"></i>
+                Increase
+            </button>
+
+        </div>
+
+    </section>
+
+
+<script>
+
+    // Store the current counter value
     let count = 0;
 
-    // Select HTML elements
+    // Select elements from the page
     const value = document.getElementById("value");
     const buttonContainer = document.getElementById("buttonContainer");
 
-    // Listen for clicks on the container that holds the buttons
+    // Listen for clicks on the button container
     buttonContainer.addEventListener("click", (e) => {
 
-        // Only run if the clicked element has class "btn"
+        // Only respond if the clicked element has class "btn"
         if (e.target.classList.contains("btn")) {
 
-            // Check which button was clicked
+            // Determine which button was clicked
             if (e.target.id === "increase") {
+
                 count++;
 
             } else if (e.target.id === "decrease") {
+
                 count--;
 
             } else if (e.target.id === "reset") {
+
                 count = 0;
+
             }
 
-            // Update counter value on screen
+            // Update the counter value on the screen
             value.innerText = count;
+
+            // Change colour based on counter value
+            if (count > 0) {
+
+                value.style.color = "green";
+
+            } else if (count < 0) {
+
+                value.style.color = "red";
+
+            } else {
+
+                value.style.color = "#222";
+
+            }
 
         }
 
     });
 
 </script>
-    
+
 </body>
 </html>
